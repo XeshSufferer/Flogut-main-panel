@@ -1,0 +1,7 @@
+﻿services:
+  flogut-main-panel:
+    image: flogut-main-panel
+    build:
+      context: .
+      dockerfile: Flogut-Main-Panel/Dockerfile
+
