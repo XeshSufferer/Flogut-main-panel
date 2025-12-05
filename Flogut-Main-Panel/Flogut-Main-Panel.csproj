@@ -24,8 +24,4 @@
       <_ContentIncludedByDefault Remove="wwwroot\index.html" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Models\DTO\" />
-    </ItemGroup>
-
 </Project>

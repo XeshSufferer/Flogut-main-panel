@@ -4,4 +4,26 @@
     build:
       context: .
       dockerfile: Flogut-Main-Panel/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGO_URI=mongodb://flogutuser:flogutsecurepassword@flogut-mongo:27017/FlogutMainDB?authSource=admin
+      - MONGO_DB_NAME=FlogutMainDB
+    depends_on:
+      - flogut-mongo
 
+  flogut-mongo:
+    image: mongo:7.0
+    container_name: flogut-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: flogutuser
+      MONGO_INITDB_ROOT_PASSWORD: flogutsecurepassword
+      MONGO_INITDB_DATABASE: FlogutMainDB
+    #volumes:
+    #  - mongodb_data:/data/db
+    restart: unless-stopped
+
+#volumes:
+#  mongodb_data:
